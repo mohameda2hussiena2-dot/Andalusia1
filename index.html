@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطاقة التشغيل اليومية - الأندلس للبلاستيك</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .logo {
+            width: 120px; 
+            height: auto;
+            margin-bottom: 10px;
+            border-radius: 15px; 
+            animation: bounce 2s infinite; 
+        }
+
+        h1 { margin: 0; color: #2c3e50; font-size: 26px; font-weight: bold; }
+        p.subtitle { color: #7f8c8d; font-size: 14px; margin-top: 5px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        label { font-weight: bold; color: #34495e; font-size: 14px; margin-bottom: 8px; }
+        
+        input, select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #bdc3c7; border-radius: 8px;
+            font-size: 15px; font-family: inherit; box-sizing: border-box; transition: 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: #2a5298; box-shadow: 0 0 5px rgba(42, 82, 152, 0.3);
+        }
+        textarea { resize: vertical; min-height: 100px; }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+            padding: 15px; font-size: 18px; font-weight: bold; color: white;
+            border: none; border-radius: 12px; cursor: pointer; transition: 0.3s ease;
+            width: 100%; margin-top: 20px;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(17, 153, 142, 0.4); }
+
+        #save-status { font-size: 13px; color: #e67e22; text-align: center; font-weight: bold; margin-bottom: 15px; height: 15px;}
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-section">
+            <img src="logobig1.webp" alt="لوجو الأندلس للبلاستيك" class="logo">
+            <h1>بطاقة التشغيل اليومية</h1>
+            <p class="subtitle">سجل متابعة الوردية اليومي، الفحص النصف يومي، وتدقيق الرصيد الختامي</p>
+            <div id="save-status"></div>
+        </div>
+
+        <form id="production-form" action="https://docs.google.com/forms/d/e/1FAIpQLScENYcMKP6D27Rd1MSTqc4eQkBOZuUQ8TSOfxW1OhHNv3NbCQ/formResponse" method="POST" target="hidden_iframe" onsubmit="submitted=true;">
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>مسؤول إنتاج *</label>
+                    <input type="text" id="manager_name" name="entry.484163740" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>اسم العامل / فني الماكينة *</label>
+                    <input type="text" id="worker_name" name="entry.884032693" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الماكينة *</label>
+                    <select id="machine_number" name="entry.555131152" class="auto-save" required>
+                        <option value="" disabled selected>اختر الماكينة</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>اسم المنتج المستهدف *</label>
+                    <select id="target_product" name="entry.656353046" class="auto-save" required>
+                        <option value="" disabled selected>اختر المنتج</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>لون المنتج *</label>
+                    <input type="text" id="product_color" name="entry.2026031308" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>عداد أول الوردية *</label>
+                    <input type="number" id="start_counter" name="entry.1204334554" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>عداد آخر الوردية *</label>
+                    <input type="number" id="end_counter" name="entry.865885065" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>C.T *</label>
+                    <input type="text" id="c_t" name="entry.1789645488" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>الكمية المطلوبة *</label>
+                    <input type="number" id="target_qty" name="entry.380804754" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>وزن المنتج (جرام) *</label>
+                    <input type="number" step="0.01" id="product_weight" name="entry.432277989" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>إجمالي عدد الهالك *</label>
+                    <input type="number" id="scrap_count" name="entry.1228273944" class="auto-save" required>
+                </div>
+
+                <div class="form-group">
+                    <label>وزن الهالك *</label>
+                    <input type="number" step="0.01" id="scrap_weight" name="entry.181932648" class="auto-save" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>ملاحظات الوردية / أسباب الهالك *</label>
+                    <textarea id="shift_notes" name="entry.1335529397" class="auto-save" placeholder="اكتب الملاحظات هنا..." required></textarea>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">حفظ وإرسال بيانات الوردية</button>
+        </form>
+
+        <!-- الإطار المخفي لمنع الانتقال لصفحة جوجل فورم -->
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { formSuccess(); }"></iframe>
+    </div>
+
+    <script>
+        // 1. الماكينات
+        const machines = [
+            "1300", "1080", "1000", "800_1", "800_2", "600_1", "600_2", "600_3", "600_4",
+            "580", "530", "400_1", "400_2", "400_3", "400_4", "380_1", "380_2", "330_1",
+            "160_1", "140_1", "140_2", "178_1", "170", "178_2", "250_1", "250_2", "260", "265",
+            "250_3", "250_4", "280_1", "330_2", "368", "380_3", "380_4", "330_3", "330_4",
+            "320_1", "320_2", "320_3", "320_4", "320_5", "320_6", "300", "150", "125",
+            "100", "130_1", "120", "160_2"
+        ];
+
+        const machineSelect = document.getElementById('machine_number');
+        machines.forEach(machine => {
+            machineSelect.add(new Option(machine, machine));
+        });
+
+        // 2. المنتجات (قم بلصق قائمة المنتجات من الإكسل هنا بين العلامتين ``)
+        const productsText = `
+سرفيس ايطالى
+جردل 10 لتر
+جردل 20 لتر
+`; 
+
+        const products = productsText.trim().split('\n');
+        const productSelect = document.getElementById('target_product');
+        products.forEach(product => {
+            if(product.trim() !== "") {
+                productSelect.add(new Option(product.trim(), product.trim()));
+            }
+        });
+
+        // 3. نظام الإرسال الناجح
+        var submitted = false;
+        function formSuccess() {
+            alert('تم إرسال بطاقة التشغيل وتسجيلها بنجاح!');
+            document.getElementById('production-form').reset(); 
+            localStorage.clear(); 
+            document.getElementById('save-status').innerText = "";
+            submitted = false;
+        }
+
+        // 4. نظام الحفظ التلقائي (Auto-Save)
+        const inputs = document.querySelectorAll('.auto-save');
+        const statusText = document.getElementById('save-status');
+
+        window.onload = function() {
+            let hasDraft = false;
+            inputs.forEach(input => {
+                if(localStorage.getItem(input.id)) {
+                    input.value = localStorage.getItem(input.id);
+                    hasDraft = true;
+                }
+            });
+            if(hasDraft) statusText.innerText = "تم استرجاع بيانات الوردية غير المحفوظة 🔄";
+        };
+
+        inputs.forEach(input => {
+            input.addEventListener('input', () => {
+                localStorage.setItem(input.id, input.value);
+                statusText.innerText = "جاري الحفظ... ⏳";
+                clearTimeout(window.saveTimeout);
+                window.saveTimeout = setTimeout(() => {
+                    statusText.innerText = "مسودة محفوظة ✔️";
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

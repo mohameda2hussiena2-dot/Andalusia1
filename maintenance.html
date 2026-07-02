@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الصيانة - الأندلس للبلاستيك</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); padding: 20px; box-sizing: border-box; }
+        .container { background: rgba(255, 255, 255, 0.95); padding: 40px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); max-width: 800px; width: 100%; }
+        .header-section { text-align: center; margin-bottom: 30px; }
+        .logo { width: 120px; height: auto; margin-bottom: 10px; border-radius: 15px; }
+        h1 { margin: 0; color: #2c3e50; font-size: 26px; font-weight: bold; }
+        p.subtitle { color: #7f8c8d; font-size: 14px; margin-top: 5px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .full-width { grid-column: 1 / -1; }
+        .form-group { display: flex; flex-direction: column; text-align: right; }
+        label { font-weight: bold; color: #34495e; font-size: 14px; margin-bottom: 8px; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid #bdc3c7; border-radius: 8px; font-size: 15px; font-family: inherit; }
+        textarea { resize: vertical; min-height: 100px; }
+        .btn-submit { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); padding: 15px; font-size: 18px; font-weight: bold; color: white; border: none; border-radius: 12px; cursor: pointer; width: 100%; margin-top: 20px; transition: 0.3s; }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(242, 153, 74, 0.4); }
+        #save-status { font-size: 13px; color: #e67e22; text-align: center; height: 15px; margin-bottom: 15px; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-section">
+            <img src="logobig1.webp" alt="لوجو الأندلس للبلاستيك" class="logo">
+            <h1>سجل أعطال وصيانة الماكينات</h1>
+            <div id="save-status"></div>
+        </div>
+
+        <!-- تم تفعيل target="hidden_iframe" للإرسال في الخلفية -->
+        <form id="maintenance-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeb-I5P1rJHrjh-L3k1IVyoXzZx5OMgeVO_SuYxQNfgf12Hzg/formResponse" method="POST" target="hidden_iframe" onsubmit="prepareSubmission();">
+            
+            <input type="hidden" id="start_time" name="entry.1538433939">
+            <input type="hidden" id="end_time" name="entry.509066500">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>اسم المهندس المسئول *</label>
+                    <select id="maintenance_eng" name="entry.449612495" class="auto-save" required></select>
+                </div>
+                <div class="form-group">
+                    <label>رقم الماكينة *</label>
+                    <select id="machine_number" name="entry.550711512" class="auto-save" required></select>
+                </div>
+                <div class="form-group">
+                    <label>القالب / القسم *</label>
+                    <select name="entry.1462155048" class="auto-save" required>
+                        <option value="كابيتال">كابيتال</option>
+                        <option value="مانكرو">مانكرو</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>نوع العطل *</label>
+                    <select name="entry.155826522" class="auto-save" required>
+                        <option value="عطل ميكانيكي">عطل ميكانيكي</option>
+                        <option value="عطل كهربائي">عطل كهربائي</option>
+                        <option value="مشكلة في وحدة التحكم (PLC)">مشكلة في وحدة التحكم (PLC)</option>
+                        <option value="تسريب هيدروليك">تسريب هيدروليك</option>
+                        <option value="مشكلة في السخان / الحرارة">مشكلة في السخان / الحرارة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>أولوية الصيانة *</label>
+                    <select name="entry.1682164831" class="auto-save" required>
+                        <option value="منخفضة">منخفضة</option>
+                        <option value="متوسطة">متوسطة</option>
+                        <option value="عالية (توقف كامل للخط)">عالية (توقف كامل للخط)</option>
+                        <option value="طارئة (خطر على السلامة)">طارئة (خطر على السلامة)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>هل تم الإصلاح؟ *</label>
+                    <select name="entry.1772867982" class="auto-save" required>
+                        <option value="نعم">نعم</option>
+                        <option value="لا">لا</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>وقت اكتشاف العطل *</label>
+                    <input type="datetime-local" id="ui_start_time" class="auto-save" required>
+                </div>
+                <div class="form-group">
+                    <label>وقت انتهاء العطل *</label>
+                    <input type="datetime-local" id="ui_end_time" class="auto-save" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>وصف العطل بالتفصيل *</label>
+                    <textarea name="entry.13500633" class="auto-save" placeholder="اشرح المشكلة..." required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">حفظ وإرسال التقرير</button>
+        </form>
+        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { formSuccess(); }"></iframe>
+    </div>
+
+    <script>
+        var submitted = false;
+        function prepareSubmission() {
+            document.getElementById('start_time').value = document.getElementById('ui_start_time').value.replace('T', ' ');
+            document.getElementById('end_time').value = document.getElementById('ui_end_time').value.replace('T', ' ');
+            submitted = true;
+        }
+        function formSuccess() {
+            alert('تم تسجيل تقرير الصيانة بنجاح!');
+            document.getElementById('maintenance-form').reset();
+            localStorage.clear();
+            submitted = false;
+        }
+
+        // ملء القوائم تلقائياً
+        const engs = ["البشمهندس مجدي ميشيل", "احمد ثروت ابراهيم", "زياد عبدالفتاح محمد", "خالد حسنى", "احمد محمد رجب", "عبدالرحمن رضا عبدالرزاق", "علاء الدين شعبان", "احمد ابوزيد", "اشرف قاسم", "عبدالله حكيم", "كريم فايز", "احمد خميس"];
+        const engSelect = document.getElementById('maintenance_eng');
+        engs.forEach(e => engSelect.add(new Option(e, e)));
+
+        const machines = ["1300", "1080", "1000", "800_1", "800_2", "600_1", "600_2", "600_3", "600_4", "580", "530", "400_1", "400_2", "400_3", "400_4", "380_1", "380_2", "330_1", "160_1", "140_1", "140_2", "178_1", "170", "178_2", "250_1", "250_2", "260", "265", "250_3", "250_4", "280_1", "330_2", "368", "380_3", "380_4", "330_3", "330_4", "320_1", "320_2", "320_3", "320_4", "320_5", "320_6", "300", "150", "125", "100", "130_1", "120", "160_2"];
+        const machineSelect = document.getElementById('machine_number');
+        machines.forEach(m => machineSelect.add(new Option(m, m)));
+    </script>
+</body>
+</html>
